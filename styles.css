@@ -1258,7 +1258,12 @@ address a::after {
   }
 
   .hero {
+    min-height: 0;
     padding-inline: 0;
+  }
+
+  .intro {
+    padding-top: 60px;
   }
 
   .hero-panel {
@@ -1380,6 +1385,10 @@ address a::after {
   .about {
     width: calc(100% - 28px);
     padding: 72px 0;
+  }
+
+  .intro {
+    padding-top: 24px;
   }
 
   .about {
