@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lin An | Visual Communication Portfolio</title>
+    <meta
+      name="description"
+      content="A light-toned visual communication portfolio with immersive hero, category filters and fullscreen project viewing."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f3f4f2'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%230b0c0d'/%3E%3Cpath d='M21 35h22' stroke='%23c97838' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="lineField" class="line-field" aria-hidden="true"></canvas>
+    <div class="page-turn" aria-hidden="true"></div>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="wordmark" href="#top" aria-label="Back to top">
+        Quin Studio
+      </a>
+      <nav>
+        <a href="#top" data-label="首页">Home</a>
+        <a href="#gallery" data-label="作品">Works</a>
+        <a href="#about" data-label="关于">About</a>
+      </nav>
+      <a class="menu-pill" href="#categories">Menu</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-panel">
+          <div class="hero-copy" data-depth="0.16">
+            <p class="eyebrow">视觉设计师</p>
+            <h1 id="hero-title">设计始于视觉积累。</h1>
+            <p class="hero-intro">
+              Posters, illustration, graphic design and photography, curated into a calm, lightweight portfolio system.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-dark" href="#gallery">查看作品 <span>-&gt;</span></a>
+              <a class="button button-soft" href="#about">关于我</a>
+            </div>
+          </div>
+
+          <div class="feature-widget" data-depth="0.24" aria-hidden="true">
+            <span class="widget-icon">
+              <img src="./assets/widget-astronaut.png" alt="" />
+            </span>
+            <strong>探索设计。</strong>
+            <small>滚动 / 悬停 / 浏览</small>
+          </div>
+
+          <div class="hero-folder" data-depth="0.1" aria-hidden="true">
+            <img src="./assets/hero-folder-stack.png" alt="" />
+          </div>
+
+          <div class="giant-word" aria-hidden="true">P O R T F O L I O</div>
+
+          <div class="hero-meta" aria-label="Portfolio meta">
+            <span>5 Categories</span>
+            <span>Vision Design</span>
+            <span>Scroll Down</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro reveal" id="categories" aria-labelledby="intro-title">
+        <div class="map-label">
+          <span></span>
+          <small>关于本站</small>
+        </div>
+        <div class="intro-copy">
+          <h2 id="intro-title">
+            我将积累的审美转化为有结构的视觉系统，用于图像叙事、品牌宣传和印刷。
+          </h2>
+          <p>涵盖了素材制作、图像合成、质感创作、生动插画和兴趣摄影</p>
+        </div>
+        <div class="chapter-row">
+          <a href="#gallery" data-filter="cover-poster">海报边框</a>
+          <a href="#gallery" data-filter="illustration">插画</a>
+          <a href="#gallery" data-filter="graphic">平面</a>
+          <a href="#gallery" data-filter="photography">摄影</a>
+        </div>
+      </section>
+
+      <section class="about reveal" id="about" aria-labelledby="about-title">
+        <div class="skills-carousel" aria-labelledby="skills-title">
+          <div class="skills-heading">
+            <h3 id="skills-title">职业技能</h3>
+            <span>TOOLS &amp; AI WORKFLOW</span>
+          </div>
+          <div class="skills-viewport">
+            <div class="skills-track">
+              <div class="skills-group">
+                <div class="skill-item"><img src="./assets/skill-logos/photoshop-color.png" alt="" /><span>Photoshop</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/illustrator-color.png" alt="" /><span>Adobe Illustrator</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/roboneo.ico" alt="" /><span>RoboNeo</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/midjourney.png" alt="" /><span>Midjourney</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/whee.ico" alt="" /><span>WHEE</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/liblibai.png" alt="" /><span>LiblibAI</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/lovart.ico" alt="" /><span>Lovart</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/kling.png" alt="" /><span>可灵</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/gpt.svg" alt="" /><span>GPT</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/codex.png" alt="" /><span>Codex</span></div>
+                <div class="skill-item"><img src="./assets/skill-logos/trae.png" alt="" /><span>TRAE</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="eyebrow">个人简介</p>
+        <h2 id="about-title">A visual communication designer focused on clear systems and memorable expression.</h2>
+        <div class="about-side">
+          <dl class="profile-facts">
+            <div><dt>Name</dt><dd>陈鸿群</dd></div>
+            <div><dt>Education</dt><dd>福州大学厦门工艺美术学院（2015届）</dd></div>
+            <div><dt>Major</dt><dd>视觉传达设计</dd></div>
+            <div><dt>Experience</dt><dd>Reflex Design、不在书店、美柚公司、美图公司</dd></div>
+          </dl>
+          <address class="contact-facts">
+            <a href="mailto:651201718@qq.com"><span>Email</span><strong>651201718@qq.com</strong></a>
+            <a href="weixin://"><span>Wechat</span><strong>onedreamer</strong></a>
+            <a href="tel:15705925941"><span>Num</span><strong>15705925941</strong></a>
+          </address>
+          <div class="capabilities" aria-label="专业能力">
+            <div class="capabilities-heading">
+              <strong>专业能力</strong>
+              <span>CORE CAPABILITIES</span>
+            </div>
+            <div class="capability-grid">
+              <div class="capability-item"><strong>视觉提炼</strong></div>
+              <div class="capability-item"><strong>产品思维</strong></div>
+              <div class="capability-item"><strong>执行制作</strong></div>
+              <div class="capability-item"><strong>内容统筹</strong></div>
+              <div class="capability-item"><strong>数据分析</strong></div>
+              <div class="capability-item"><strong>趋势规划</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <h2 id="gallery-title">精选作品</h2>
+        </div>
+
+        <div class="filter-dock" aria-label="Work filters">
+          <button class="filter-button is-active" type="button" data-filter="all"><span>全部</span></button>
+          <button class="filter-button" type="button" data-filter="cover-poster"><span>海报边框</span></button>
+          <button class="filter-button" type="button" data-filter="illustration"><span>插画</span></button>
+          <button class="filter-button" type="button" data-filter="graphic"><span>平面</span></button>
+          <button class="filter-button" type="button" data-filter="photography"><span>摄影</span></button>
+        </div>
+
+        <div class="work-cloud">
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-001.webp" alt="Poster frame 1" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-002.webp" alt="Poster frame 2" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-003.webp" alt="Poster frame 3" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-004.webp" alt="Poster frame 4" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-005.webp" alt="Poster frame 5" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-006.webp" alt="Poster frame 6" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-007.webp" alt="Poster frame 7" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-008.webp" alt="Poster frame 8" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-009.webp" alt="Poster frame 9" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-010.webp" alt="Poster frame 10" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-011.webp" alt="Poster frame 11" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-012.webp" alt="Poster frame 12" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-013.webp" alt="Poster frame 13" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-014.webp" alt="Poster frame 14" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-015.webp" alt="Poster frame 15" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-016.webp" alt="Poster frame 16" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-017.webp" alt="Poster frame 17" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-018.webp" alt="Poster frame 18" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-019.webp" alt="Poster frame 19" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-020.webp" alt="Poster frame 20" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-021.webp" alt="Poster frame 21" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-022.webp" alt="Poster frame 22" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-023.webp" alt="Poster frame 23" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-024.webp" alt="Poster frame 24" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-025.webp" alt="Poster frame 25" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-026.webp" alt="Poster frame 26" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-027.webp" alt="Poster frame 27" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-028.webp" alt="Poster frame 28" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-029.webp" alt="Poster frame 29" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-030.webp" alt="Poster frame 30" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-031.webp" alt="Poster frame 31" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-032.webp" alt="Poster frame 32" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-033.webp" alt="Poster frame 33" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-034.webp" alt="Poster frame 34" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-035.webp" alt="Poster frame 35" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-036.webp" alt="Poster frame 36" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-037.webp" alt="Poster frame 37" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-038.webp" alt="Poster frame 38" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-039.webp" alt="Poster frame 39" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-040.webp" alt="Poster frame 40" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-041.webp" alt="Poster frame 41" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-042.webp" alt="Poster frame 42" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-043.webp" alt="Poster frame 43" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-044.webp" alt="Poster frame 44" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-045.webp" alt="Poster frame 45" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-046.webp" alt="Poster frame 46" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-047.webp" alt="Poster frame 47" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-048.webp" alt="Poster frame 48" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-049.webp" alt="Poster frame 49" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-050.webp" alt="Poster frame 50" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-051.webp" alt="Poster frame 51" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-052.webp" alt="Poster frame 52" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-053.webp" alt="Poster frame 53" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-054.webp" alt="Poster frame 54" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-055.webp" alt="Poster frame 55" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-056.webp" alt="Poster frame 56" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-057.webp" alt="Poster frame 57" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-058.webp" alt="Poster frame 58" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-059.webp" alt="Poster frame 59" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-060.webp" alt="Poster frame 60" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-061.webp" alt="Poster frame 61" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-062.webp" alt="Poster frame 62" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-063.webp" alt="Poster frame 63" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-064.webp" alt="Poster frame 64" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-065.webp" alt="Poster frame 65" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-066.webp" alt="Poster frame 66" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-067.webp" alt="Poster frame 67" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-068.webp" alt="Poster frame 68" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-069.webp" alt="Poster frame 69" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-070.webp" alt="Poster frame 70" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-071.webp" alt="Poster frame 71" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-072.webp" alt="Poster frame 72" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-073.webp" alt="Poster frame 73" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-074.webp" alt="Poster frame 74" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-076.webp" alt="Poster frame 76" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-077.webp" alt="Poster frame 77" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-078.webp" alt="Poster frame 78" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-079.webp" alt="Poster frame 79" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-080.webp" alt="Poster frame 80" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-081.webp" alt="Poster frame 81" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-082.webp" alt="Poster frame 82" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-084.webp" alt="Poster frame 84" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-085.webp" alt="Poster frame 85" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-086.webp" alt="Poster frame 86" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-087.webp" alt="Poster frame 87" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-088.webp" alt="Poster frame 88" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-089.webp" alt="Poster frame 89" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-090.webp" alt="Poster frame 90" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-091.webp" alt="Poster frame 91" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-092.webp" alt="Poster frame 92" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-093.webp" alt="Poster frame 93" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-094.webp" alt="Poster frame 94" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-095.webp" alt="Poster frame 95" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-096.webp" alt="Poster frame 96" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-097.webp" alt="Poster frame 97" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-098.webp" alt="Poster frame 98" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-099.webp" alt="Poster frame 99" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-100.webp" alt="Poster frame 100" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-101.webp" alt="Poster frame 101" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-102.webp" alt="Poster frame 102" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-103.webp" alt="Poster frame 103" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-104.webp" alt="Poster frame 104" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-105.webp" alt="Poster frame 105" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-106.webp" alt="Poster frame 106" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-107.webp" alt="Poster frame 107" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-108.webp" alt="Poster frame 108" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-109.webp" alt="Poster frame 109" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-110.webp" alt="Poster frame 110" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-111.webp" alt="Poster frame 111" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-112.webp" alt="Poster frame 112" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-113.webp" alt="Poster frame 113" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-114.webp" alt="Poster frame 114" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-115.webp" alt="Poster frame 115" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-116.webp" alt="Poster frame 116" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-117.webp" alt="Poster frame 117" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-118.webp" alt="Poster frame 118" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-119.webp" alt="Poster frame 119" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-120.webp" alt="Poster frame 120" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-121.webp" alt="Poster frame 121" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-122.webp" alt="Poster frame 122" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-123.webp" alt="Poster frame 123" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-124.webp" alt="Poster frame 124" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-125.webp" alt="Poster frame 125" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-126.webp" alt="Poster frame 126" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-127.webp" alt="Poster frame 127" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-128.webp" alt="Poster frame 128" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-129.webp" alt="Poster frame 129" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-130.webp" alt="Poster frame 130" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-131.webp" alt="Poster frame 131" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-132.webp" alt="Poster frame 132" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-133.webp" alt="Poster frame 133" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-134.webp" alt="Poster frame 134" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-135.webp" alt="Poster frame 135" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-136.webp" alt="Poster frame 136" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-137.webp" alt="Poster frame 137" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-138.webp" alt="Poster frame 138" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-139.webp" alt="Poster frame 139" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-140.webp" alt="Poster frame 140" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-141.webp" alt="Poster frame 141" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="cover-poster">
+            <div class="work-open">
+              <img src="assets/poster-frame-latest/poster-frame-142.webp" alt="Poster frame 142" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-01.webp" alt="Graphic design 01" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-02.webp" alt="Graphic design 02" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-03.webp" alt="Graphic design 03" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-04.webp" alt="Graphic design 04" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-05.webp" alt="Graphic design 05" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-06.webp" alt="Graphic design 06" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-07.webp" alt="Graphic design 07" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-08.webp" alt="Graphic design 08" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-09.webp" alt="Graphic design 09" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-1/graphic-10.webp" alt="Graphic design 10" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-3/graphic-3-01.webp" alt="Graphic design 3 01" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-3/graphic-3-02.webp" alt="Graphic design 3 02" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-3/graphic-3-03.webp" alt="Graphic design 3 03" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-3/graphic-3-04.webp" alt="Graphic design 3 04" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-3/graphic-3-05.webp" alt="Graphic design 3 05" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-3/graphic-3-06.webp" alt="Graphic design 3 06" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="graphic">
+            <div class="work-open">
+              <img src="assets/graphic-3/graphic-3-07.webp" alt="Graphic design 3 07" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-01.webp" alt="???? 01" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-02.webp" alt="???? 02" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-03.webp" alt="???? 03" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card wide" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-04.webp" alt="???? 04" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card tall" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-05.webp" alt="???? 05" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-06.webp" alt="???? 06" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card wide" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-08.webp" alt="???? 08" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-09.webp" alt="???? 09" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-1/ill-11.webp" alt="???? 11" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card wide" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-replacements/illustration-replace-01.webp" alt="Illustration replacement 01" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-01.webp" alt="Illustration extra 01" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-02.webp" alt="Illustration extra 02" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-03.webp" alt="Illustration extra 03" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-04.webp" alt="Illustration extra 04" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-05.webp" alt="Illustration extra 05" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-06.webp" alt="Illustration extra 06" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-07.webp" alt="Illustration extra 07" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-08.webp" alt="Illustration extra 08" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-09.webp" alt="Illustration extra 09" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-10.webp" alt="Illustration extra 10" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-11.webp" alt="Illustration extra 11" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-extra/illustration-extra-12.webp" alt="Illustration extra 12" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-01.webp" alt="Illustration set 2 01" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-02.webp" alt="Illustration set 2 02" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-03.webp" alt="Illustration set 2 03" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-04.webp" alt="Illustration set 2 04" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-05.webp" alt="Illustration set 2 05" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-06.webp" alt="Illustration set 2 06" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-07.webp" alt="Illustration set 2 07" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-08.webp" alt="Illustration set 2 08" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-09.webp" alt="Illustration set 2 09" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-10.webp" alt="Illustration set 2 10" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-11.webp" alt="Illustration set 2 11" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-12.webp" alt="Illustration set 2 12" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-13.webp" alt="Illustration set 2 13" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-15.webp" alt="Illustration set 2 15" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="illustration">
+            <div class="work-open">
+              <img src="assets/illustration-set-2/illustration-set-2-16.webp" alt="Illustration set 2 16" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-01.webp" alt="Photography 01" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-02.webp" alt="Photography 02" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-03.webp" alt="Photography 03" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-04.webp" alt="Photography 04" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-05.webp" alt="Photography 05" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-06.webp" alt="Photography 06" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-07.webp" alt="Photography 07" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-08.webp" alt="Photography 08" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-09.webp" alt="Photography 09" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-10.webp" alt="Photography 10" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-11.webp" alt="Photography 11" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-12.webp" alt="Photography 12" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-13.webp" alt="Photography 13" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-14.webp" alt="Photography 14" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-15.webp" alt="Photography 15" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-16.webp" alt="Photography 16" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-17.webp" alt="Photography 17" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-18.webp" alt="Photography 18" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-19.webp" alt="Photography 19" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-20.webp" alt="Photography 20" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-21.webp" alt="Photography 21" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-22.webp" alt="Photography 22" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-23.webp" alt="Photography 23" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-24.webp" alt="Photography 24" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-25.webp" alt="Photography 25" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-26.webp" alt="Photography 26" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-27.webp" alt="Photography 27" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-28.webp" alt="Photography 28" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-29.webp" alt="Photography 29" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-30.webp" alt="Photography 30" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-31.webp" alt="Photography 31" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-32.webp" alt="Photography 32" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-33.webp" alt="Photography 33" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-34.webp" alt="Photography 34" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-35.webp" alt="Photography 35" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-36.webp" alt="Photography 36" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-37.webp" alt="Photography 37" loading="lazy" />
+            </div>
+          </article>
+          <article class="work-card" data-category="photography">
+            <div class="work-open">
+              <img src="assets/photography-1/photography-38.webp" alt="Photography 38" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Immersive project view">
+      <button class="lightbox-close" type="button" aria-label="Close project view">关闭</button>
+      <figure>
+        <img src="" alt="" />
+        <figcaption>
+          <strong></strong>
+          <span></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <a class="back-to-top" href="#top" aria-label="回到顶部" title="回到顶部">
+      <span aria-hidden="true">↑</span>
+    </a>
+
+    <div class="music-player" aria-label="Music player">
+      <button class="music-toggle" type="button" aria-label="Play music" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true"></span>
+      </button>
+      <div class="music-copy">
+        <strong>Late summer waves</strong>
+        <span id="musicStatus">Paused</span>
+      </div>
+    </div>
+
+    <audio id="siteMusic" src="./assets/late-summer-waves.flac" preload="auto" autoplay loop playsinline></audio>
+    <script src="./script.js"></script>
+  </body>
+</html>

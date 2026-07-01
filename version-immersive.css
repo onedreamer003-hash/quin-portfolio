@@ -1,0 +1,173 @@
+:root {
+  --accent: #ff4f1f;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 12%, rgba(255, 79, 31, 0.16), transparent 28%),
+    #000;
+}
+
+.site-nav {
+  height: 76px;
+  padding: 18px 34px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+}
+
+.brand {
+  background: #fff;
+  color: #000;
+}
+
+.nav-pill {
+  background: var(--accent);
+  color: #080808;
+}
+
+.hero {
+  min-height: 96vh;
+}
+
+.hero-media img.is-active {
+  opacity: 0.64;
+  filter: saturate(0.82) contrast(1.14);
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.78), transparent 42%, rgba(0, 0, 0, 0.3)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.72));
+}
+
+.hero-title {
+  inset: 50% auto auto 34px;
+  width: min(780px, calc(100vw - 68px));
+  display: block;
+  transform: translateY(-40%);
+}
+
+.hero-title p {
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-title h1 {
+  font-size: 116px;
+  line-height: 0.88;
+  max-width: 7ch;
+}
+
+.hero-dots {
+  left: 34px;
+  bottom: 34px;
+  transform: none;
+}
+
+.floating-gallery {
+  padding-top: 96px;
+}
+
+.float-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.44);
+}
+
+.statement {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.statement > div:first-child p,
+.recent h2,
+.create-band h2,
+.big-words p {
+  font-weight: 800;
+}
+
+.parallax-cover {
+  height: 76vh;
+}
+
+.parallax-cover img {
+  opacity: 0.68;
+  filter: grayscale(0.35) contrast(1.12);
+}
+
+.recent {
+  padding-top: 118px;
+}
+
+.recent h2 {
+  font-size: 92px;
+  max-width: 1050px;
+}
+
+.marquee-track img {
+  height: 210px;
+  width: 310px;
+  filter: saturate(0.72);
+}
+
+.create-band h2 {
+  max-width: 1120px;
+}
+
+.showcase-card {
+  grid-template-columns: 0.8fr 1.25fr 360px auto;
+  min-height: 270px;
+}
+
+.showcase-card h3 {
+  font-size: 42px;
+}
+
+.showcase-card img {
+  height: 230px;
+  filter: saturate(0.8) contrast(1.1);
+}
+
+.project-link {
+  color: var(--accent);
+}
+
+.big-words p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.footer-cover img {
+  filter: grayscale(0.3) contrast(1.15);
+}
+
+@media (max-width: 900px) {
+  .hero-title {
+    inset: auto 18px 82px;
+    width: auto;
+    transform: none;
+  }
+
+  .hero-title h1 {
+    font-size: 64px;
+  }
+
+  .hero-dots {
+    left: 18px;
+  }
+
+  .recent h2 {
+    font-size: 54px;
+  }
+
+  .showcase-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-nav {
+    padding: 14px 16px;
+  }
+
+  .hero-title h1 {
+    font-size: 46px;
+  }
+}
